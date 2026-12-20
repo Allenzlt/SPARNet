@@ -1,0 +1,50 @@
+{
+  "cycle": "2023Q1",
+  "N_t": 832,
+  "tr_days": 200,
+  "te_days": 100,
+  "batch_days": 32,
+  "L": 32,
+  "results": {
+    "LSTM": {
+      "model": "LSTM",
+      "N_t": 832,
+      "n_params": 63107,
+      "epoch_sec_mean": 0.4457210816035513,
+      "epoch_sec_sd": 0.0032502770568674203,
+      "infer_ms_per_day_mean": 0.48199397095595486,
+      "infer_ms_per_day_sd": 0.00761035022703567,
+      "peak_mem_gb": 4.2306976318359375
+    },
+    "MASTER": {
+      "model": "MASTER",
+      "N_t": 832,
+      "n_params": 79204,
+      "epoch_sec_mean": 1.2797603535989766,
+      "epoch_sec_sd": 0.0023034410105613355,
+      "infer_ms_per_day_mean": 2.2917348890041467,
+      "infer_ms_per_day_sd": 0.009788090121435217,
+      "peak_mem_gb": 2.9621877670288086
+    },
+    "RDST": {
+      "model": "RDST",
+      "N_t": 832,
+      "n_params": 87460,
+      "epoch_sec_mean": 1.3750926460023039,
+      "epoch_sec_sd": 0.0038673729277357042,
+      "infer_ms_per_day_mean": 2.3970551160164177,
+      "infer_ms_per_day_sd": 0.00635232300052623,
+      "peak_mem_gb": 2.962277889251709
+    },
+    "SPAR_Net": {
+      "model": "SPAR_Net",
+      "N_t": 832,
+      "n_params": 82973,
+      "epoch_sec_mean": 0.9199629639973864,
+      "epoch_sec_sd": 0.005088405158873624,
+      "infer_ms_per_day_mean": 1.3389199289958924,
+      "infer_ms_per_day_sd": 0.02272704266897534,
+      "peak_mem_gb": 4.458765506744385
+    }
+  }
+}

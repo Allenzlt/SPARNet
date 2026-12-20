@@ -1,0 +1,54 @@
+{
+  "csi300": {
+    "market": "csi300",
+    "T_total": 3400,
+    "T_2013_2025": 3157,
+    "T_2018_2025": 1942,
+    "N_unique": 728,
+    "avg_Nt_2013_2025": 291.0,
+    "avg_Nt_2018_2025": 297.5,
+    "non_shortable_pct_2013_2025": 5.5,
+    "non_shortable_pct_2018_2025": 4.2,
+    "median_adaptive_lambda": 0.708,
+    "elapsed_sec": 10.9
+  },
+  "csi500": {
+    "market": "csi500",
+    "T_total": 3400,
+    "T_2013_2025": 3157,
+    "T_2018_2025": 1942,
+    "N_unique": 1479,
+    "avg_Nt_2013_2025": 479.5,
+    "avg_Nt_2018_2025": 494.2,
+    "non_shortable_pct_2013_2025": 25.1,
+    "non_shortable_pct_2018_2025": 11.0,
+    "median_adaptive_lambda": 0.732,
+    "elapsed_sec": 19.3
+  },
+  "csi1000": {
+    "market": "csi1000",
+    "T_total": 3400,
+    "T_2013_2025": 3157,
+    "T_2018_2025": 1942,
+    "N_unique": 996,
+    "avg_Nt_2013_2025": 685.9,
+    "avg_Nt_2018_2025": 822.6,
+    "non_shortable_pct_2013_2025": 45.6,
+    "non_shortable_pct_2018_2025": 36.5,
+    "median_adaptive_lambda": 0.757,
+    "elapsed_sec": 15.9
+  },
+  "sp500": {
+    "market": "sp500",
+    "T_total": 3519,
+    "T_2013_2025": 3269,
+    "T_2018_2025": 2011,
+    "N_unique": 497,
+    "avg_Nt_2013_2025": 439.9,
+    "avg_Nt_2018_2025": 464.3,
+    "non_shortable_pct_2013_2025": 33.3,
+    "non_shortable_pct_2018_2025": 33.3,
+    "median_adaptive_lambda": 0.783,
+    "elapsed_sec": 11.1
+  }
+}
