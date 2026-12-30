@@ -1,6 +1,6 @@
-# SPARNet: Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting
+# SPARNet: Polarity-Decoupled Spatio-Temporal Graph Learning Under Asymmetric Shocks and Tail Co-Movement
 
-Official code and verified out-of-sample result archives accompanying the manuscript **Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting** (by Lutao Zheng, Jingjing Su, Guanjun Liu, and MengChu Zhou).
+Official code and verified out-of-sample result archives accompanying the manuscript **Polarity-Decoupled Spatio-Temporal Graph Learning Under Asymmetric Shocks and Tail Co-Movement** (by Lutao Zheng, Jingjing Su, Guanjun Liu, and MengChu Zhou).
 
 <p align="center">
   <img src="figures/fig4_architecture.png" width="96%" alt="SPARNet Architecture"/>
@@ -96,7 +96,7 @@ If you find this code or framework useful in your research, please cite:
 
 ```bibtex
 @misc{zheng2026sparnet,
-  title={Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting},
+  title={Polarity-Decoupled Spatio-Temporal Graph Learning Under Asymmetric Shocks and Tail Co-Movement},
   author={Zheng, Lutao and Su, Jingjing and Liu, Guanjun and Zhou, MengChu},
   year={2026},
   note={Manuscript under review}
