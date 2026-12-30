@@ -1,6 +1,6 @@
 # SPARNet: Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting
 
-Official code and verified out-of-sample result archives accompanying the manuscript submitted to *IEEE Transactions on Knowledge and Data Engineering (TKDE)* (**Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting** by Lutao Zheng, Jingjing Su, Guanjun Liu, and MengChu Zhou).
+Official code and verified out-of-sample result archives accompanying the manuscript **Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting** (by Lutao Zheng, Jingjing Su, Guanjun Liu, and MengChu Zhou).
 
 <p align="center">
   <img src="figures/fig4_architecture.png" width="96%" alt="SPARNet Architecture"/>
@@ -30,8 +30,8 @@ Prevailing financial spatio-temporal graph neural networks (STGNNs) enforce **si
 │   ├── 00_fetch_ashare.py              # Baostock A-share OHLCV, industry metadata, historical PIT CSI 300/500/1000
 │   ├── 00b_fetch_sp500.py              # Split-adjusted U.S. S&P 500 equity series & Kenneth French FF5 factors
 │   ├── 01_build_sparnet_data.py        # Historical SSE/SZSE Rongzi Rongquan snapshots, 120d single-intercept CSBO (adaptive λ*), f_fric, O(N_t) C_tail
-│   ├── 02_empirical_diagnostics.py     # Sec. III model-free shock-polarity diagnostics & Sec. VI-D Table IV two-way FE panel regressions
-│   ├── 03_sparnet_models.py            # SPAR-Net (M1–M4, Gershgorin PGD) + 16 baselines + 11 ablations + 4 plug-in backbone wrappers
+│   ├── 02_empirical_diagnostics.py     # Section 3 model-free shock-polarity diagnostics & Section 6.4 Table 4 two-way FE panel regressions
+│   ├── 03_sparnet_models.py            # SPARNet (M1–M4, Gershgorin PGD) + 16 baselines + 11 ablations + 4 plug-in backbone wrappers
 │   ├── 04_run_sparnet_suite.py         # Strictly purged (22-day double-sided embargo) quarterly walk-forward engine (2018–2025) & limit-lock portfolio evaluator
 │   └── 05_aggregate_audit_and_case.py  # Multi-market statistical aggregation (Newey–West HAC, Holm–Bonferroni, DM, Ledoit–Wolf) & held-out case extraction
 ├── scripts/
@@ -40,8 +40,8 @@ Prevailing financial spatio-temporal graph neural networks (STGNNs) enforce **si
 ├── results/
 │   ├── sparnet_master_results.json     # Verified 4-market main, ablation, plug-in, sensitivity, FE regression, and wealth-curve archive
 │   ├── dataset_summary.json            # Point-in-time universe metadata across CSI 300, CSI 500, CSI 1000, and S&P 500
-│   ├── sec3_and_table6_diagnostics.json# Pre-modeling shock-polarity diagnostics & Table IV two-way FE regressions (N = 344,651)
-│   ├── csi1000_fair_scaling_benchmark.json # Isolated single-GPU CSI 1000 runtime & peak memory benchmark (Table VI)
+│   ├── sec3_and_table6_diagnostics.json# Pre-modeling shock-polarity diagnostics & Table 4 two-way FE regressions (N = 344,651)
+│   ├── csi1000_fair_scaling_benchmark.json # Isolated single-GPU CSI 1000 runtime & peak memory benchmark (Table 6)
 │   ├── csi500/SPAR_Net_seed*.json      # Per-seed CSI 500 SPAR-Net curves for 3-seed ±1 SD ribbons (Fig. 4)
 │   └── sp500/SPAR_Net_seed*.json       # Per-seed S&P 500 SPAR-Net curves for 3-seed ±1 SD ribbons (Fig. 4)
 ├── figures/                            # High-resolution 600-DPI manuscript & supplementary figures (Figs. 1–6, S1–S2)
@@ -87,21 +87,20 @@ All experiments were executed on a single NVIDIA DGX Spark (GB10 Grace Blackwell
 
 ## Key Verified Out-of-Sample Results (2018–2025, 3-Seed Mean)
 
-- **Multi-Market Return Forecasting (Table II, $H=20$ days):** Achieves the highest Rank IC across all three Chinese A-share universes (**CSI 300:** `0.044`, **CSI 500:** `0.069`, **CSI 1000:** `0.131`), highest Pearson IC on **S&P 500** (`0.037`), and highest 4-market average RICIR (`0.48`) across all 17 compared methods.
-- **Net-of-Cost Portfolio & Downside Protection (Table III & Table S3, $M_{\mathrm{reb}}=95$ months):** Wins **19 of 27** overall metric columns (**24 of 27** among neural/graph models) across CSI 500 (`7.82%` Net CAGR, `0.34` Net Sharpe, `+0.57` LS Sharpe, `-28.34%` Max DD), CSI 1000 (`35.35%` Net CAGR, `1.18` Net Sharpe, `2.64` Sortino, `-26.20%` neural/graph Max DD), and S&P 500 (`23.89%` Net CAGR, `0.94` Net Sharpe, `+0.82` LS Sharpe, `+10.92%` net FF5 Alpha at $t=3.56$, lowest `35.1%` turnover), while delivering CSI 300's lowest Max DD (`-40.29%`) and sole positive LS Sharpe (`+0.03`).
-- **Econometric Mechanism & Controlled Ablations (Tables IV–V, Figs. 5–6):** Two-way FE panel regressions across $N = 344{,}651$ OOS peer-shock events confirm a highly significant downside short-sale friction interaction ($\beta_2 = +0.3566^{**}$, $p = 0.0043$ on staggered A-share *Rongzi Rongquan* transitions) with a null upside falsification test ($p \ge 0.15$). Downside abstention rises organically from `27.6%–33.6%` in calm Q1–Q3 to `73.0%` in panic Q5; SPARNet strictly beats all 11 ablations on CSI 500 LS Sharpe (`+0.568`) and Dual-Market Sharpe (`0.753`), and transfers cleanly across LSTM, TCN, Graph WaveNet, and MASTER backbones.
-- **Polynomial Complexity / Linear $\mathcal{O}(N_t K)$ Per-Day Inference (Table VI, CSI 1000 $N_t = 832$):** Trains in `0.92 s/epoch` with `1.34 ms/day` online inference (`4.46 GB` peak memory), faster than both MASTER (`1.28 s`, `2.29 ms`) and RDST (`1.38 s`, `2.40 ms`).
+- **Multi-Market Return Forecasting (Table 2, $H=20$ days):** Achieves the highest Rank IC across all three Chinese A-share universes (**CSI 300:** `0.044`, **CSI 500:** `0.069`, **CSI 1000:** `0.131`), highest Pearson IC on **S&P 500** (`0.037`), and highest 4-market average RICIR (`0.48`) across all 17 compared methods.
+- **Net-of-Cost Portfolio & Downside Protection (Table 3 & Table S3, $M_{\mathrm{reb}}=95$ months):** Wins **19 of 27** overall metric columns (**24 of 27** among neural/graph models) across CSI 500 (`7.82%` Net CAGR, `0.34` Net Sharpe, `+0.57` LS Sharpe, `-28.34%` Max DD), CSI 1000 (`35.35%` Net CAGR, `1.18` Net Sharpe, `2.64` Sortino, `-26.20%` neural/graph Max DD), and S&P 500 (`23.89%` Net CAGR, `0.94` Net Sharpe, `+0.82` LS Sharpe, `+10.92%` net FF5 Alpha at $t=3.56$, lowest `35.1%` turnover), while delivering CSI 300's lowest Max DD (`-40.29%`) and sole positive LS Sharpe (`+0.03`).
+- **Econometric Mechanism & Controlled Ablations (Tables 4–5, Figs. 5–6):** Two-way FE panel regressions across $N = 344{,}651$ OOS peer-shock events confirm a highly significant downside short-sale friction interaction ($\beta_2 = +0.3566^{**}$, $p = 0.0043$ on staggered A-share *Rongzi Rongquan* transitions) with a null upside falsification test ($p \ge 0.15$). Downside abstention rises organically from `27.6%–33.6%` in calm Q1–Q3 to `73.0%` in panic Q5; SPARNet strictly beats all 11 ablations on CSI 500 LS Sharpe (`+0.568`) and Dual-Market Sharpe (`0.753`), and transfers cleanly across LSTM, TCN, Graph WaveNet, and MASTER backbones.
+- **Polynomial Complexity / Linear $\mathcal{O}(N_t K)$ Per-Day Inference (Table 6, CSI 1000 $N_t = 832$):** Trains in `0.92 s/epoch` with `1.34 ms/day` online inference (`4.46 GB` peak memory), faster than both MASTER (`1.28 s`, `2.29 ms`) and RDST (`1.38 s`, `2.40 ms`).
 
 ## Citation
 
 If you find this code or framework useful in your research, please cite:
 
 ```bibtex
-@article{zheng2026sparnet,
+@misc{zheng2026sparnet,
   title={Polarity-Decoupled Spatio-Temporal Graph Learning with Panic Isolation for Cross-Stock Return Forecasting},
   author={Zheng, Lutao and Su, Jingjing and Liu, Guanjun and Zhou, MengChu},
-  journal={IEEE Transactions on Knowledge and Data Engineering},
   year={2026},
-  note={Under review}
+  note={Manuscript under review}
 }
 ```
