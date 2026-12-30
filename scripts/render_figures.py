@@ -70,12 +70,12 @@ def style_data_axis(ax: plt.Axes, keep_right: bool = False) -> None:
     ax.tick_params(direction="out", length=3.0, width=0.75)
 
 
-def add_panel_label(fig: plt.Figure, ax: plt.Axes, letter: str, dx_pt: float = -28.0, dy_pt: float = 7.0) -> None:
+def add_panel_label(fig: plt.Figure, ax: plt.Axes, letter: str, dx_pt: float = 0.0, dy_pt: float = -30.0) -> None:
     offset = ScaledTranslation(dx_pt / 72.0, dy_pt / 72.0, fig.dpi_scale_trans)
     ax.text(
-        0.0, 1.0, letter,
+        0.5, 0.0, f"({letter})",
         transform=ax.transAxes + offset,
-        fontsize=9.5, fontweight="bold", va="bottom", ha="left", color="#111111",
+        fontsize=9.0, fontweight="normal", va="top", ha="center", color="#111111",
     )
 
 
@@ -89,8 +89,8 @@ def export_figure(fig: plt.Figure, stem: str) -> None:
 
 
 def make_fig1() -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(W_IN, 88.0 / 25.4))
-    fig.subplots_adjust(left=0.078, right=0.988, top=0.89, bottom=0.145, wspace=0.22)
+    fig, axes = plt.subplots(1, 2, figsize=(W_IN, 93.0 / 25.4))
+    fig.subplots_adjust(left=0.078, right=0.988, top=0.90, bottom=0.195, wspace=0.22)
 
     t = np.linspace(0.0, 14.0, 400)
     up_peer = 0.92 * (1.0 - np.exp(-0.95 * np.maximum(t - 1.5, 0.0)))
@@ -146,8 +146,8 @@ def make_fig1() -> None:
     ax.axvspan(10.2, 12.2, color=LIGHT_TEAL, alpha=0.65, zorder=0)
     ax.plot(t, up_peer, color="#9FB1BC", lw=1.3, ls=":", zorder=2)
     ax.plot(t, dn_peer_true, color="#8399A8", lw=1.4, ls=":", label="Oracle upside / downside drift", zorder=2)
-    ax.plot(t, 0.88 * up_peer, color=SLATE, lw=1.7, label="SPAR-Net $\\mathcal{P}^+$ ($D_+=5$)", zorder=3)
-    ax.plot(t, 0.94 * dn_peer_true, color=TEAL, lw=2.1, label="SPAR-Net $\\mathcal{P}^-$ ($D_-=15$, CSBO+SPIG)", zorder=4)
+    ax.plot(t, 0.88 * up_peer, color=SLATE, lw=1.7, label="SPARNet $\\mathcal{P}^+$ ($D_+=5$)", zorder=3)
+    ax.plot(t, 0.94 * dn_peer_true, color=TEAL, lw=2.1, label="SPARNet $\\mathcal{P}^-$ ($D_-=15$, CSBO+SPIG)", zorder=4)
     ax.axhline(0.0, color="#555555", lw=0.7, zorder=1)
     ax.axvline(1.5, color="#666666", ls=":", lw=0.9, zorder=1)
     ax.text(1.75, 1.02, "Shock $t_0$", fontsize=7.3, color="#333333")
@@ -169,7 +169,7 @@ def make_fig1() -> None:
         bbox=dict(boxstyle="round,pad=0.22", fc=LIGHT_BLUE, ec=NAVY, lw=0.75),
         zorder=6,
     )
-    ax.set_title("SPAR-Net dual-polarity & panic gate")
+    ax.set_title("SPARNet dual-polarity & panic gate")
     ax.set_xlabel("Calendar time $t$ (trading days)")
     ax.set_ylabel("Normalized residual response")
     ax.set_xlim(0.0, 14.0)
@@ -181,8 +181,8 @@ def make_fig1() -> None:
 
 
 def make_fig2(diag: dict) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(W_IN, 75.0 / 25.4))
-    fig.subplots_adjust(left=0.078, right=0.990, top=0.86, bottom=0.20, wspace=0.32)
+    fig, axes = plt.subplots(1, 3, figsize=(W_IN, 81.0 / 25.4))
+    fig.subplots_adjust(left=0.078, right=0.990, top=0.88, bottom=0.26, wspace=0.32)
 
     # Panel a: Real CSI 500 Polarity CCF (lags -4..14)
     c5 = diag["csi500_2013_2025"]
@@ -229,7 +229,7 @@ def make_fig2(diag: dict) -> None:
 
     ax = axes[1]
     style_data_axis(ax)
-    add_panel_label(fig, ax, "b")
+    add_panel_label(fig, ax, "b", dy_pt=-32.0)
     labels_b = ["Calm\nPos.", "Calm\nNeg.", "Panic\nSym.", "Panic\nCSBO"]
     c5_m = np.array([
         c5_d["calm_pos_utility"]["mean_x1e3"],
@@ -277,7 +277,7 @@ def make_fig2(diag: dict) -> None:
     # Panel c: Unconditional Friction-Sliced Polarity Gaps (exact Table I, mean +/- 1 SE)
     ax = axes[2]
     style_data_axis(ax)
-    add_panel_label(fig, ax, "c")
+    add_panel_label(fig, ax, "c", dy_pt=-32.0)
     cats_c = ["CSI 500\n(Rongzi list)", "S&P 500\n(Fric. tercile)"]
     hi_m = np.array([
         c5_d["polarity_gap_non_short_x1e3"][0],
@@ -300,7 +300,7 @@ def make_fig2(diag: dict) -> None:
     ax.bar(xc - wc / 2, hi_m, wc, yerr=hi_se, capsize=2.5, error_kw={"lw": 0.9}, color=CRIMSON, alpha=0.88, label="Non-Short / Hi-Fric.", zorder=3)
     ax.bar(xc + wc / 2, lo_m, wc, yerr=lo_se, capsize=2.5, error_kw={"lw": 0.9}, color=TEAL, alpha=0.90, label="Short-Elig. / Lo-Fric.", zorder=3)
     ax.axhline(0.0, color="#333333", lw=0.85, zorder=2)
-    ax.text(0.08, -0.50, "Uncond. $p=0.81$\n(FE test: Table IV)", ha="center", va="center", fontsize=6.6, color="#444444")
+    ax.text(0.08, -0.50, "Uncond. $p=0.81$\n(FE test: Table 4)", ha="center", va="center", fontsize=6.6, color="#444444")
     ax.text(1.00, -0.34, "Diff. $p=0.079$", ha="center", va="center", fontsize=6.8, color=CRIMSON, fontweight="bold")
     ax.set_title("Friction-sliced polarity gap")
     ax.set_xticks(xc)
@@ -315,8 +315,8 @@ def make_fig2(diag: dict) -> None:
 
 
 def make_fig3() -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(W_IN, 70.0 / 25.4))
-    fig.subplots_adjust(left=0.078, right=0.990, top=0.86, bottom=0.19, wspace=0.32)
+    fig, axes = plt.subplots(1, 3, figsize=(W_IN, 76.0 / 25.4))
+    fig.subplots_adjust(left=0.078, right=0.990, top=0.88, bottom=0.24, wspace=0.32)
 
     ax = axes[0]
     style_data_axis(ax)
@@ -346,17 +346,17 @@ def make_fig3() -> None:
     w_opt_semi = c_ru / (v_u + 0.08 * vm + 0.25)
     dr_opt_semi = 2.0 * w_opt_semi * c_ru - (w_opt_semi ** 2) * (v_u + 0.08 * vm + 0.25)
     vm_crit = v_u / (delta_beta ** 2)
-    ax.plot(vm, dr_opt_semi, color=TEAL, lw=2.0, label="SPAR-Net (CSBO + SPIG)")
+    ax.plot(vm, dr_opt_semi, color=TEAL, lw=2.0, label="SPARNet (CSBO + SPIG)")
     ax.plot(vm, dr_opt_sym, color=NAVY, lw=1.6, ls="--", label="SPIG only (sym. beta)")
     ax.plot(vm, dr_fixed, color=CRIMSON, lw=1.8, ls="-.", label="Fixed weight $w_{\\mathrm{norm}}^*$")
     ax.axhline(0.0, color="#333333", lw=0.85)
     ax.axvline(vm_crit, color=CRIMSON, ls=":", lw=1.0)
     ax.axvspan(vm_crit, 4.0, color=LIGHT_RED, alpha=0.48, zorder=0)
-    ax.text(2.70, -0.39, "Risk inflation\n$v_M > v_u / \\Delta\\beta_j^2$", ha="center", va="center", fontsize=7.3, color=CRIMSON, fontweight="bold")
+    ax.text(2.22, -0.45, "Risk inflation\n$v_M > v_u / \\Delta\\beta_j^2$", ha="center", va="center", fontsize=7.2, color=CRIMSON, fontweight="bold")
     ax.set_title("Panic crossover (Props. 2-3)")
     ax.set_xlabel("Panic moment $v_M(S_t)$")
     ax.set_ylabel("Risk reduction $\\Delta\\mathcal{R}^-$")
-    ax.set_xlim(0.0, 4.0); ax.set_ylim(-0.56, 0.64); ax.grid(True, alpha=0.6)
+    ax.set_xlim(0.0, 4.0); ax.set_ylim(-0.58, 0.64); ax.grid(True, alpha=0.6)
     ax.legend(loc="upper right", frameon=True)
 
     ax = axes[2]
@@ -375,12 +375,12 @@ def make_fig3() -> None:
         ax.plot(lam, mse_lam, color=col, lw=1.9, label=lbl)
         ax.scatter([lam_star], [mse_star], color=col, s=36, zorder=6, edgecolor="white", lw=0.8)
         ax.axvline(lam_star, color=col, ls=":", lw=0.95)
-    ax.annotate("OLS ($\\lambda=0$)", xy=(0.02, (v_u_4 / S_minus2) * 100.0), xytext=(0.10, 3.85), arrowprops=dict(arrowstyle="->", color="#444444", lw=0.9), fontsize=7.3)
-    ax.annotate("Sym. ($\\lambda=1$)", xy=(0.98, ((q_plus ** 2) * (0.42 ** 2) + v_u_4 / S_all2) * 100.0), xytext=(0.54, 7.60), arrowprops=dict(arrowstyle="->", color=TEAL, lw=0.9), fontsize=7.3, color=TEAL)
+    ax.annotate("OLS ($\\lambda=0$)", xy=(0.015, (v_u_4 / S_minus2) * 100.0), xytext=(0.03, 3.18), ha="left", arrowprops=dict(arrowstyle="->", color="#444444", lw=0.9), fontsize=7.1)
+    ax.annotate("Sym. ($\\lambda=1$)", xy=(0.98, ((q_plus ** 2) * (0.42 ** 2) + v_u_4 / S_all2) * 100.0), xytext=(0.59, 7.95), ha="left", arrowprops=dict(arrowstyle="->", color=TEAL, lw=0.9), fontsize=7.0, color=TEAL)
     ax.set_title("Semi-beta MSE (Prop. 4)")
     ax.set_xlabel("Shrinkage weight $\\lambda$")
     ax.set_ylabel("MSE($\\hat{\\beta}_{j,\\lambda}^-$) ($\\times 10^{-2}$)")
-    ax.set_xlim(0.0, 1.0); ax.set_ylim(2.8, 10.6); ax.grid(True, alpha=0.6)
+    ax.set_xlim(0.0, 1.0); ax.set_ylim(2.7, 10.6); ax.grid(True, alpha=0.6)
     ax.legend(loc="upper left", frameon=True)
     export_figure(fig, "fig3_theory")
 
@@ -472,9 +472,9 @@ def make_fig4() -> None:
     # COLUMN 0: INPUT TENSORS (x = 0.6 .. 14.8)
     # =========================================================================
     card(0.6, 39.2, 14.2, 10.6, "Market Panel", ec=BORDER_NEU, fc="#FFFFFF")
-    ax.text(7.7, 45.2, "OHLCV $X_t \\in \\mathbb{R}^{N_t \\times L \\times 11}$", ha="center", va="center", fontsize=6.3, color=INK, zorder=4)
-    ax.text(7.7, 42.9, "Liquidity $U_t \\in \\mathbb{R}^{N_t \\times L \\times 5}$", ha="center", va="center", fontsize=6.3, color=INK, zorder=4)
-    ax.text(7.7, 40.7, "Context $\\mathbf{m}_t \\in \\mathbb{R}^{6}$", ha="center", va="center", fontsize=6.3, color=INK, zorder=4)
+    ax.text(7.7, 45.2, "OHLCV $X_t \\in \\mathbb{R}^{N_t \\times L_{\\mathrm{in}} \\times 16}$", ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
+    ax.text(7.7, 42.9, "Liquidity $U_t \\in \\mathbb{R}^{N_t \\times L_{\\mathrm{in}} \\times 8}$", ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
+    ax.text(7.7, 40.7, "Context $\\mathbf{m}_t \\in \\mathbb{R}^{11}$ ($L_{\\mathrm{in}}\\!\\!=\\!32$)", ha="center", va="center", fontsize=5.8, color=INK, zorder=4)
 
     card(0.6, 26.8, 14.2, 10.2, "Factor Stream", ec=BORDER_NEU, fc="#FFFFFF")
     ax.text(7.7, 32.8, "Demeaned $\\tilde{F}_t \\in \\mathbb{R}^{4}$", ha="center", va="center", fontsize=6.3, color=INK, zorder=4)
@@ -519,16 +519,16 @@ def make_fig4() -> None:
     # Right-side equations inside M1b
     ax.text(30.7, 31.3, "Shared $\\hat{\\alpha}_j$", ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
     ax.text(30.7, 28.7, "Adaptive $\\hat{\\lambda}^*$", ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
-    ax.text(30.7, 26.0, "$\\hat{\\beta}_{j,\\lambda}^{\\pm}$ (Eq. 16)", ha="center", va="center", fontsize=5.9, color=INK, zorder=4)
+    ax.text(30.7, 26.0, "$\\hat{\\beta}_{j,\\lambda}^{\\pm}$ (16)", ha="center", va="center", fontsize=5.9, color=INK, zorder=4)
     # Orthogonal split box at bottom of M1b
     ax.add_patch(FancyBboxPatch((19.4, 18.1), 15.4, 4.3, boxstyle="round,pad=0.10,rounding_size=0.35", fc="#EEF4FA", ec=NAVY, lw=0.65, zorder=4))
-    ax.text(27.1, 21.0, "Orthogonal split: $u_{j,t}^+ \\perp u_{j,t}^-$", ha="center", va="center", fontsize=6.0, fontweight="bold", color=NAVY, zorder=5)
+    ax.text(27.1, 21.0, "Disjoint split: $u_{j,t}^+ u_{j,t}^- \\equiv 0$", ha="center", va="center", fontsize=6.0, fontweight="bold", color=NAVY, zorder=5)
     ax.text(27.1, 19.1, "$\\widehat{\\Delta\\beta}_{j,t-1},\\; \\hat{\\sigma}_{\\beta^-,j,t-1}$", ha="center", va="center", fontsize=5.8, color=INK, zorder=5)
 
     # =========================================================================
     # COLUMN 2: M2 POLARITY-DECOUPLED DPGE (x = 39.8 .. 61.6)
     # =========================================================================
-    container(39.8, 16.0, 21.8, 35.8, "M2: Polarity-Decoupled DPGE", FILL_M2, TEAL_DARK)
+    container(39.8, 16.0, 21.8, 35.8, "M2: DPGE", FILL_M2, TEAL_DARK)
 
     # M2a: Upside Channel P+ (short lag D+ = 5)
     card(41.0, 34.0, 19.4, 14.0, "Upside Channel $\\mathcal{P}^+$", ec=SLATE)
@@ -536,10 +536,11 @@ def make_fig4() -> None:
     for r_i, (kw, col_k) in enumerate([(1.2, "#94A3B8"), (2.6, "#64748B"), (4.0, SLATE)]):
         yy = 43.9 - r_i * 1.05
         ax.add_patch(Rectangle((47.7 - kw, yy), kw, 0.65, fc=col_k, ec="none", zorder=5))
-    ax.text(46.6, 40.0, "$D_+\\!=\\!5$ d ($k\\!\\in\\!\\{1,3,5\\}$)", ha="center", va="center", fontsize=5.3, color=INK, zorder=4)
-    ax.text(54.4, 43.8, "$\\psi_+^H(\\mathbf{u}_{j,t}^+)$", ha="center", va="center", fontsize=6.2, color=INK, zorder=4)
-    ax.text(54.4, 41.3, "GELU MLP $g_m^{+,H}$", ha="center", va="center", fontsize=5.9, color=INK, zorder=4)
-    ax.text(50.7, 36.1, "Active-masked $m_{j\\to i}^{\\mathrm{raw},+,H}$ (Eq. 20)", ha="center", va="center", fontsize=5.9, color=SLATE, fontweight="bold", zorder=4)
+    ax.text(47.4, 40.0, "$D_+\\!=\\!5$ d (multi-scale)", ha="center", va="center", fontsize=5.3, color=INK, zorder=4)
+    ax.text(54.4, 44.1, "$\\psi_+^H(\\mathbf{u}_{j,t}^+)$", ha="center", va="center", fontsize=6.1, color=INK, zorder=4)
+    ax.text(54.4, 41.9, "$+\\, e_{j\\to i,t}$", ha="center", va="center", fontsize=5.8, color=SLATE, fontweight="bold", zorder=4)
+    ax.text(50.7, 38.2, "GELU MLP $g_m^{+,H}$", ha="center", va="center", fontsize=5.8, color=INK, zorder=4)
+    ax.text(50.7, 35.8, "Active-masked $m_{j\\to i}^{+,H}$ (20)", ha="center", va="center", fontsize=5.9, color=SLATE, fontweight="bold", zorder=4)
 
     # M2b: Downside Channel P- (extended lag D- = 15 + friction conditioning)
     card(41.0, 17.2, 19.4, 15.2, "Downside Channel $\\mathcal{P}^-$", ec=TEAL_DARK)
@@ -551,18 +552,18 @@ def make_fig4() -> None:
     ax.text(54.8, 27.9, "$\\psi_-^H(\\mathbf{u}_{j,t}^-)$", ha="center", va="center", fontsize=6.2, color=INK, zorder=4)
     ax.text(54.8, 25.4, "$+\\, f_{i,t}^{\\mathrm{fric}},\\, e_{j\\to i,t}$", ha="center", va="center", fontsize=5.9, color=TEAL_DARK, fontweight="bold", zorder=4)
     ax.text(50.7, 21.1, "Friction-conditioned MLP $g_m^{-,H}$", ha="center", va="center", fontsize=5.9, color=INK, zorder=4)
-    ax.text(50.7, 18.7, "Active-masked $m_{j\\to i}^{\\mathrm{raw},-,H}$ (Eq. 21)", ha="center", va="center", fontsize=5.9, color=TEAL_DARK, fontweight="bold", zorder=4)
+    ax.text(50.7, 18.7, "Active-masked $m_{j\\to i}^{-,H}$ (21)", ha="center", va="center", fontsize=5.9, color=TEAL_DARK, fontweight="bold", zorder=4)
 
     # =========================================================================
     # COLUMN 3: M3 PANIC-ISOLATED SPIG & GERSHGORIN PGD (x = 64.4 .. 87.6)
     # =========================================================================
-    container(64.4, 16.0, 23.2, 35.8, "M3: Panic-Isolated SPIG & PGD", FILL_M3, CRIM_DARK)
+    container(64.4, 16.0, 23.2, 35.8, "M3: SPIG & PGD", FILL_M3, CRIM_DARK)
 
     # M3a: Variance-Ratio Gate
     card(65.6, 33.4, 20.8, 14.6, "Asymmetric Variance-Ratio Gate", ec=CRIM_DARK)
     ax.text(76.0, 44.3, "Student-$t_5$ utility: $(\\hat{d}_{j\\to i}^{p,H},\\, \\hat{s}_{j\\to i}^{p,H})$", ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
-    ax.text(76.0, 40.7, "$r_{j\\to i}^{p,H} = \\frac{\\max(\\hat{d}^p, 0)}{\\max(\\hat{d}^p, 0) + \\alpha_p \\hat{s}^2 + \\beta_{\\mathrm{tail}}\\mathbb{I}_{p=-}\\hat{\\sigma}_{\\mathrm{leak}}^2}$",
-            ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
+    ax.text(76.0, 40.7, "$r_{j\\to i}^{p,H} = \\frac{\\max(\\hat{d}^p, 0)}{\\max(\\hat{d}^p, 0) + \\alpha_{u,p} \\hat{s}^2 + \\beta_{\\mathrm{tail}}\\mathbb{I}_{p=-}\\hat{\\sigma}_{\\mathrm{leak}}^2}$",
+            ha="center", va="center", fontsize=5.9, color=INK, zorder=4)
     ax.add_patch(FancyBboxPatch((66.8, 34.4), 8.6, 2.7, boxstyle="round,pad=0.08,rounding_size=0.3", fc="#E6F4F1", ec=TEAL_DARK, lw=0.6, zorder=4))
     ax.text(71.1, 35.75, "Calm: $w^-\\!>\\!w^+$", ha="center", va="center", fontsize=5.8, color=TEAL_DARK, fontweight="bold", zorder=5)
     ax.add_patch(FancyBboxPatch((76.6, 34.4), 8.6, 2.7, boxstyle="round,pad=0.08,rounding_size=0.3", fc="#FEE2E2", ec=CRIM_DARK, lw=0.6, zorder=4))
@@ -583,7 +584,7 @@ def make_fig4() -> None:
             fc_m = "#FFFFFF" if v == 0 else ("#FECACA" if v < 0.5 else "#DC2626")
             ax.add_patch(Rectangle((mx0 + c_m * cell, my0 + (3 - r_m) * cell), cell, cell, fc=fc_m, ec="#94A3B8", lw=0.4, zorder=4))
     ax.text(mx0 + 2 * cell, my0 - 1.25, "$Q_{i,t}^{p,\\mathrm{off}}$ ($K\\!\\times\\!K$)", ha="center", va="center", fontsize=5.5, color=INK, zorder=4)
-    ax.text(79.1, 27.1, "$\\eta_{i,t}^p = (1\\!+\\!2\\rho\\|Q^{p,\\mathrm{off}}\\|_\\infty)^{-1}$", ha="center", va="center", fontsize=5.7, color=INK, zorder=4)
+    ax.text(79.1, 27.1, "$\\eta_{i,t}^p = (1\\!+\\!2\\rho_{\\mathrm{pgd}}\\|Q^{p,\\mathrm{off}}\\|_\\infty)^{-1}$", ha="center", va="center", fontsize=5.5, color=INK, zorder=4)
     ax.text(79.1, 24.4, "Box QP: $0 \\leq g \\leq w_{i,t}^{p,H}$", ha="center", va="center", fontsize=5.8, color=INK, zorder=4)
     ax.text(79.1, 21.8, "Shrunk gate $g_{j\\to i}^{p,H}$", ha="center", va="center", fontsize=5.9, color=CRIM_DARK, fontweight="bold", zorder=4)
     ax.text(76.0, 18.4, "Abstained edges remain identically $0$", ha="center", va="center", fontsize=5.6, color=INK, zorder=4)
@@ -599,30 +600,31 @@ def make_fig4() -> None:
     ax.text(94.6, 30.8, "$\\hat{Y}_{i,t}^H = \\hat{y}_{i,t}^{0,H}$", ha="center", va="center", fontsize=6.1, color=INK, zorder=4)
     ax.text(94.6, 26.8, "$+\\sum_{p}\\!\\zeta^p\\!\\frac{\\sum g^p m^p}{K_{\\mathrm{ref}} + \\sum g^p}$", ha="center", va="center", fontsize=5.8, color=NAVY, zorder=4)
     ax.text(94.6, 22.1, "Val. linear calib.", ha="center", va="center", fontsize=5.7, color=INK, zorder=4)
-    ax.text(94.6, 19.2, "$\\mathcal{O}(N_t K)$ linear", ha="center", va="center", fontsize=5.9, fontweight="bold", color=TEAL_DARK, zorder=4)
+    ax.text(94.6, 19.2, "$\\mathcal{O}(N_t K^2)$/day infer.", ha="center", va="center", fontsize=5.5, fontweight="bold", color=TEAL_DARK, zorder=4)
 
     # =========================================================================
     # BOTTOM TIER: M4 BLOCK-0 PURGED CROSS-FITTING (x = 0.6 .. 99.4, y = 1.0 .. 11.4)
     # =========================================================================
-    container(0.6, 1.0, 98.8, 10.4, "M4: Block-0 Anchored Purged Cross-Fitting & Multi-Task Supervision (Training Only)", FILL_M4, AMBER_DARK)
+    container(0.6, 1.0, 98.8, 10.4, "M4: Purged Cross-Fitting & Multi-Task Supervision (Training Only)", FILL_M4, AMBER_DARK)
 
     segs = [
-        (1.8, 9.2, "#E2E8F0", "#475569", "$\\mathcal{B}_0$ Burn-in\n(2 yr)"),
-        (11.0, 2.7, "#FEE2E2", CRIM_DARK, "22d"),
-        (13.7, 21.3, "#DBEAFE", NAVY, "$\\mathcal{D}_{\\mathrm{tr}}$: 3 Chronological OOF Blocks (4 yr)"),
-        (35.0, 2.7, "#FEE2E2", CRIM_DARK, "22d"),
-        (37.7, 7.8, "#D1FAE5", TEAL_DARK, "$\\mathcal{D}_{\\mathrm{val}}$\n(1 yr)"),
-        (45.5, 7.2, "#F1F5F9", BORDER_NEU, "Test\n$[t_m,t_{m+1})$"),
+        (1.8, 8.2, "#E2E8F0", "#475569", "$\\mathcal{B}_0$ Burn-in\n(2 yr)"),
+        (10.0, 2.5, "#FEE2E2", CRIM_DARK, "22d"),
+        (12.5, 19.8, "#DBEAFE", NAVY, "$\\mathcal{D}_{\\mathrm{tr}}$: Purged Blocks (4 yr)"),
+        (32.3, 2.5, "#FEE2E2", CRIM_DARK, "22d"),
+        (34.8, 7.6, "#D1FAE5", TEAL_DARK, "$\\mathcal{D}_{\\mathrm{val}}$\n(1 yr)"),
+        (42.4, 2.5, "#FEE2E2", CRIM_DARK, "22d"),
+        (44.9, 7.9, "#F1F5F9", BORDER_NEU, "Test\n$[t_m,t_{m+1})$"),
     ]
     for sx0, sw, sfc, sec, slbl in segs:
         ax.add_patch(Rectangle((sx0, 2.7), sw, 4.4, fc=sfc, ec=sec, lw=0.7, zorder=3))
-        ax.text(sx0 + sw / 2.0, 4.9, slbl, ha="center", va="center", fontsize=5.7, color=INK, fontweight="bold" if sw > 10 else "normal", zorder=4)
-    ax.text(27.2, 1.8, "Double-sided 22-day purge gaps prevent $H\\!=\\!20$-day look-ahead overlap", ha="center", va="center", fontsize=5.7, color=INK, zorder=4)
+        ax.text(sx0 + sw / 2.0, 4.9, slbl, ha="center", va="center", fontsize=5.6, color=INK, fontweight="bold" if sw > 10 else "normal", zorder=4)
+    ax.text(27.3, 1.8, "Double-sided 22-day purge gaps prevent $H\\!=\\!20$-day look-ahead overlap", ha="center", va="center", fontsize=5.7, color=INK, zorder=4)
 
-    ax.add_patch(FancyBboxPatch((54.5, 2.3), 43.6, 5.2, boxstyle="round,pad=0.12,rounding_size=0.45", fc="#FFFFFF", ec=AMBER_DARK, lw=0.7, zorder=3))
-    ax.text(76.3, 6.1, "Out-of-fold single-edge utility target $d_{j\\to i,t}^{p,H}$ (Eq. 28) $\\longrightarrow$ Student-$t_5$ NLL", ha="center", va="center", fontsize=6.1, color=INK, zorder=4)
-    ax.text(76.3, 3.7, "$\\mathcal{L}_{\\mathrm{total}} = \\mathcal{L}_{\\mathrm{Huber}} + \\lambda_r\\mathcal{L}_{\\mathrm{rank}} + \\lambda_{\\mathrm{ref}}\\mathcal{L}_{\\mathrm{ref}} + \\lambda_u(\\mathcal{L}_{\\mathrm{NLL}}^+ + \\mathcal{L}_{\\mathrm{NLL}}^-) + \\lambda_s\\mathcal{L}_{\\mathrm{sparse}}$",
-            ha="center", va="center", fontsize=6.2, color=AMBER_DARK, fontweight="bold", zorder=4)
+    ax.add_patch(FancyBboxPatch((54.2, 2.3), 43.9, 5.2, boxstyle="round,pad=0.12,rounding_size=0.45", fc="#FFFFFF", ec=AMBER_DARK, lw=0.7, zorder=3))
+    ax.text(76.15, 6.1, "Out-of-fold single-edge utility target $d_{j\\to i,t}^{p,H}$ (28) $\\longrightarrow$ Student-$t_5$ NLL", ha="center", va="center", fontsize=6.0, color=INK, zorder=4)
+    ax.text(76.15, 3.7, "$L = L_{\\mathrm{H}} + \\lambda_r R + \\lambda_{\\mathrm{ref}} L_{\\mathrm{H}}^0 + \\lambda_{\\mathrm{align}} L_{\\mathrm{align}} + \\lambda_u \\sum L_t^p + \\lambda_s L_{\\mathrm{sp}}$",
+            ha="center", va="center", fontsize=5.8, color=AMBER_DARK, fontweight="bold", zorder=4)
 
     # =========================================================================
     # CLEAN ORTHOGONAL ROUTING (SEAMLESS 90-DEGREE CORNERS, FLUSH BOX CONTACTS)
@@ -674,35 +676,21 @@ def make_fig4() -> None:
     export_figure(fig, "fig4_architecture")
 
 
-def _seed_wealth_sd(market: str, tag: str, n_pts: int) -> np.ndarray:
-    fps = sorted(glob.glob(os.path.join(RES_DIR, market, f"{tag}_seed*.json")))
-    arrs = []
-    for fp in fps:
-        with open(fp, "r", encoding="utf-8") as f:
-            d = json.load(f)
-        wc = d["eval"]["portfolio"].get("wealth_curve", [])
-        if len(wc) == n_pts:
-            arrs.append(np.asarray(wc, dtype=float))
-    if len(arrs) >= 2:
-        return np.std(np.stack(arrs, axis=0), axis=0, ddof=1)
-    return np.zeros(n_pts)
-
-
 def make_fig5(master: dict) -> None:
-    fig = plt.figure(figsize=(W_IN, 102.0 / 25.4))
-    gs = gridspec.GridSpec(2, 2, height_ratios=[1.95, 1.0], hspace=0.18, wspace=0.24, left=0.082, right=0.988, top=0.91, bottom=0.12)
+    fig = plt.figure(figsize=(W_IN, 108.0 / 25.4))
+    gs = gridspec.GridSpec(2, 2, height_ratios=[1.85, 1.0], hspace=0.28, wspace=0.24, left=0.082, right=0.988, top=0.92, bottom=0.165)
 
     configs = [
         ("csi500", "CSI 500 top-decile (net 20 bps)", 0, "a", "c", [
-            ("SPAR_Net", "SPAR-Net (Ours)", TEAL, "-", 2.0),
+            ("SPAR_Net", "SPARNet (Ours)", TEAL, "-", 2.0),
             ("RDST", "RDST", NAVY, "--", 1.35),
-            ("LSTM", "LSTM", AMBER, "-.", 1.25),
+            ("LSTM", "LSTM (Ref.)", AMBER, "-.", 1.25),
             ("GraphAsReg", "Graph-as-Reg.", SLATE, ":", 1.25),
             ("MASTER", "MASTER", CRIMSON, ":", 1.15),
-            ("TCN", "TCN (Ref.)", "#7B8790", "--", 1.05),
+            ("TCN", "TCN", "#7B8790", "--", 1.05),
         ], [(2018.0, 2019.0), (2020.05, 2020.35), (2022.0, 2023.0), (2024.0, 2024.25)]),
         ("sp500", "S&P 500 top-decile (net 10 bps)", 1, "b", "d", [
-            ("SPAR_Net", "SPAR-Net (Ours)", TEAL, "-", 2.0),
+            ("SPAR_Net", "SPARNet (Ours)", TEAL, "-", 2.0),
             ("LSTM", "LSTM (Ref.)", NAVY, "--", 1.35),
             ("GraphAsReg", "Graph-as-Reg.", AMBER, "-.", 1.25),
             ("SGCN", "SGCN", SLATE, ":", 1.25),
@@ -716,7 +704,7 @@ def make_fig5(master: dict) -> None:
         ax_w = fig.add_subplot(gs[0, col_i])
         ax_d = fig.add_subplot(gs[1, col_i], sharex=ax_w)
         style_data_axis(ax_w); style_data_axis(ax_d)
-        add_panel_label(fig, ax_w, lbl_w); add_panel_label(fig, ax_d, lbl_d)
+        add_panel_label(fig, ax_w, lbl_w, dy_pt=-8.0); add_panel_label(fig, ax_d, lbl_d, dy_pt=-30.0)
 
         w_max, w_min, dd_min = 1.5, 0.9, -20.0
         for tag, label, col, ls, lw in series_list:
@@ -731,9 +719,6 @@ def make_fig5(master: dict) -> None:
             w_min = min(w_min, float(np.min(wc)))
             dd_min = min(dd_min, float(np.min(dc)))
             if tag == "SPAR_Net":
-                sd_w = _seed_wealth_sd(mkt, "SPAR_Net", len(wc))
-                if np.max(sd_w) > 0:
-                    ax_w.fill_between(dates_x, wc - sd_w, wc + sd_w, color=TEAL, alpha=0.16)
                 ax_d.fill_between(dates_x, dc, 0.0, color=TEAL, alpha=0.14)
 
         ew = sums["SPAR_Net"].get("ew_benchmark", {})
@@ -764,8 +749,8 @@ def make_fig5(master: dict) -> None:
 
 
 def make_fig6(master: dict) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(W_IN, 74.0 / 25.4))
-    fig.subplots_adjust(left=0.078, right=0.988, top=0.86, bottom=0.18, wspace=0.25)
+    fig, axes = plt.subplots(1, 2, figsize=(W_IN, 80.0 / 25.4))
+    fig.subplots_adjust(left=0.078, right=0.988, top=0.88, bottom=0.24, wspace=0.25)
 
     f6 = master["fig6"]
     q_data = f6["fig6a_quintiles"]
@@ -786,8 +771,8 @@ def make_fig6(master: dict) -> None:
     ax.fill_between(qx, abs_neg - abs_neg_sd, abs_neg + abs_neg_sd, color=TEAL, alpha=0.18)
     ax.fill_between(qx, abs_pos - abs_pos_sd, abs_pos + abs_pos_sd, color=SLATE, alpha=0.15)
     ax.fill_between(qx, abs_sym - abs_sym_sd, abs_sym + abs_sym_sd, color=CRIMSON, alpha=0.14)
-    ax.plot(qx, abs_neg, color=TEAL, lw=2.0, marker="o", ms=4.2, label="SPAR-Net $w^-$ abstention")
-    ax.plot(qx, abs_pos, color=SLATE, lw=1.6, marker="s", ms=3.8, ls="--", label="SPAR-Net $w^+$ abstention")
+    ax.plot(qx, abs_neg, color=TEAL, lw=2.0, marker="o", ms=4.2, label="SPARNet $w^-$ abstention")
+    ax.plot(qx, abs_pos, color=SLATE, lw=1.6, marker="s", ms=3.8, ls="--", label="SPARNet $w^+$ abstention")
     ax.plot(qx, abs_sym, color=CRIMSON, lw=1.6, marker="^", ms=3.8, ls="-.", label="SPAR-Sym ($D=15$)")
 
     y_lo = max(0.0, min(float(np.min(abs_neg)), float(np.min(abs_pos)), float(np.min(abs_sym))) - 14.0)
@@ -803,7 +788,7 @@ def make_fig6(master: dict) -> None:
     style_data_axis(ax)
     add_panel_label(fig, ax, "b")
     att = f6["fig6b_attribution"]
-    m_keys = [("TCN", "TCN"), ("MASTER", "MASTER"), ("FactorGCL", "FacGCL"), ("RDST", "RDST"), ("SPAR_Sym", "Sym"), ("SPAR_Net", "SPAR-Net")]
+    m_keys = [("TCN", "TCN"), ("MASTER", "MASTER"), ("FactorGCL", "FacGCL"), ("RDST", "RDST"), ("SPAR_Sym", "Sym"), ("SPAR_Net", "SPARNet")]
     mx = np.arange(len(m_keys))
     w = 0.25
 
@@ -830,8 +815,8 @@ def make_fig6(master: dict) -> None:
 
 
 def make_fig7(master: dict) -> None:
-    fig, axes = plt.subplots(2, 2, figsize=(W_IN, 114.0 / 25.4))
-    fig.subplots_adjust(left=0.082, right=0.912, top=0.92, bottom=0.11, hspace=0.38, wspace=0.42)
+    fig, axes = plt.subplots(2, 2, figsize=(W_IN, 126.0 / 25.4))
+    fig.subplots_adjust(left=0.098, right=0.922, top=0.93, bottom=0.142, hspace=0.49, wspace=0.56)
     c5 = master["markets"]["csi500"]["summaries"]
 
     def get_ric(t):
@@ -846,9 +831,9 @@ def make_fig7(master: dict) -> None:
     # Panel a: Plug-in Generality (Long-Short Net Sharpe across 4 backbones on CSI 500)
     ax0 = axes[0, 0]
     style_data_axis(ax0)
-    add_panel_label(fig, ax0, "a")
+    add_panel_label(fig, ax0, "a", dy_pt=-22.0)
     bbs = [
-        ("LSTM", "LSTM", "SPAR_Sym", "SPAR_Net"),
+        ("LSTM", "LSTM", "PlugIn_LSTM_Sym", "PlugIn_LSTM_SPAR"),
         ("TCN", "TCN", "PlugIn_TCN_Sym", "PlugIn_TCN_SPAR"),
         ("GWNet", "GraphWaveNet", "PlugIn_GWNet_Sym", "PlugIn_GWNet_SPAR"),
         ("MASTER", "MASTER", "PlugIn_MASTER_Sym", "PlugIn_MASTER_SPAR"),
@@ -863,13 +848,13 @@ def make_fig7(master: dict) -> None:
     sp_s = np.array([get_ls_shp(sp)[1] for _, _, _, sp in bbs])
 
     ax0.bar(bx - w, b_v, w, yerr=b_s, capsize=2.0, error_kw={"lw": 0.8}, color="#95A5A6", label="Native backbone")
-    ax0.bar(bx, sy_v, w, yerr=sy_s, capsize=2.0, error_kw={"lw": 0.8}, color=SLATE, label="+ Sym. gate ($D=15$)")
-    ax0.bar(bx + w, sp_v, w, yerr=sp_s, capsize=2.0, error_kw={"lw": 0.8}, color=TEAL, label="+ SPAR-Net (full)")
+    ax0.bar(bx, sy_v, w, yerr=sy_s, capsize=2.0, error_kw={"lw": 0.8}, color=SLATE, label="+ SPAR-Sym ($D=15$)")
+    ax0.bar(bx + w, sp_v, w, yerr=sp_s, capsize=2.0, error_kw={"lw": 0.8}, color=TEAL, label="+ SPARNet (full)")
     ax0.set_title("Plug-in generality (CSI 500)")
     ax0.set_xticks(bx); ax0.set_xticklabels([n for n, _, _, _ in bbs])
     ax0.set_ylabel("Long-Short Net Sharpe")
     y0_min = max(0.0, float(min(np.min(b_v - b_s), np.min(sy_v - sy_s), np.min(sp_v - sp_s))) * 0.75)
-    y0_max = float(max(np.max(b_v + b_s), np.max(sy_v + sy_s), np.max(sp_v + sp_s))) * 1.40
+    y0_max = float(max(np.max(b_v + b_s), np.max(sy_v + sy_s), np.max(sp_v + sp_s))) * 1.62
     ax0.set_ylim(y0_min, y0_max)
     ax0.grid(True, axis="y", alpha=0.6)
     ax0.legend(loc="upper right", frameon=True, framealpha=0.95)
@@ -893,9 +878,10 @@ def make_fig7(master: dict) -> None:
         handles, labels = l1 + l2, ["Rank IC", "Net Sharpe"]
         if adapt_tag and adapt_tag in c5:
             ad_s = get_shp(adapt_tag)[0]
-            l3 = ax_r.axhline(ad_s, color=CRIMSON, ls="-.", lw=1.1, label="Adaptive $\\hat{\\lambda}^*$")
-            handles.append(l3); labels.append("Adaptive $\\hat{\\lambda}^*$")
-        ax.axvline(vline_x, color=AMBER, ls=":", lw=1.1)
+            l3 = ax_r.axhline(ad_s, color=CRIMSON, ls="-.", lw=1.1, label="Adaptive $\\hat{\\lambda}^*$ (Shp)")
+            handles.append(l3); labels.append("Adaptive $\\hat{\\lambda}^*$ (Shp)")
+        if vline_x is not None:
+            ax.axvline(vline_x, color=AMBER, ls=":", lw=1.1)
         ax.set_title(title); ax.set_xlabel(xlabel)
         ax.set_ylabel("Rank IC", color=NAVY); ax.tick_params(axis="y", colors=NAVY)
         ax_r.set_ylabel("Net Sharpe", color=TEAL)
@@ -909,7 +895,7 @@ def make_fig7(master: dict) -> None:
     plot_sens(
         axes[0, 1], "b", [0.0, 0.15, 0.30, 0.50, 0.75, 1.0],
         ["Sens_lam_0.00", "Sens_lam_0.15", "Sens_lam_0.30", "Sens_lam_0.50", "Sens_lam_0.75", "NoCSBO"],
-        0.30, "Semi-beta shrinkage $\\lambda$", "Prior weight $\\lambda$ ($0$=ridge, $1$=sym.)", adapt_tag="SPAR_Net",
+        None, "Semi-beta shrinkage $\\lambda$", "Prior weight $\\lambda$ ($0$=ridge, $1$=sym.)", adapt_tag="SPAR_Net",
     )
     plot_sens(
         axes[1, 0], "c", [5, 10, 15, 20, 25],
@@ -926,8 +912,8 @@ def make_fig7(master: dict) -> None:
 
 def make_fig8(master: dict) -> None:
     cs = master["fig8_case_studies"]
-    fig, axes = plt.subplots(1, 2, figsize=(W_IN, 80.0 / 25.4))
-    fig.subplots_adjust(left=0.078, right=0.922, top=0.86, bottom=0.16, wspace=0.38)
+    fig, axes = plt.subplots(1, 2, figsize=(W_IN, 86.0 / 25.4))
+    fig.subplots_adjust(left=0.078, right=0.922, top=0.88, bottom=0.21, wspace=0.38)
     days = np.array(cs["rel_days"], dtype=float)
 
     ep1 = cs["episode1_calm"]
@@ -946,16 +932,18 @@ def make_fig8(master: dict) -> None:
 
     ax_g = ax.twinx()
     ax_g.spines["top"].set_visible(False)
-    ax_g.plot(days, g_sp1, color=TEAL, lw=1.9, ls="--", label="SPAR-Net gate $g^-$")
+    ax_g.plot(days, g_sp1, color=TEAL, lw=1.9, ls="--", label="SPARNet gate $g^-$")
     ax_g.plot(days, g_sy1, color=CRIMSON, lw=1.5, ls="-.", label="SPAR-Sym gate")
     g1_max = max(float(np.max(g_sp1)), float(np.max(g_sy1)), 0.4)
     ax_g.set_ylim(-g1_max * 0.55, g1_max * 1.25)
+    ax_g.set_yticks([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
     ax_g.set_ylabel("Gate weight", color=TEAL); ax_g.tick_params(axis="y", colors=TEAL)
 
     y1_lo = min(float(np.min(src_ret)), float(np.min(tgt_ret)), -4.0) * 1.48
     y1_hi = max(float(np.max(src_ret)), float(np.max(tgt_ret)), 1.5) * 1.35
     ax.set_title(f"Calm ({ep1['event_date']}): ${ep1['leader_shock_z']:.1f}\\sigma$ shock")
     ax.set_xlabel("Days from event $t_0$"); ax.set_ylabel("Cum. residual return (%)")
+    ax.set_xticks([-2, 0, 2, 4, 6, 8, 10, 12])
     ax.set_ylim(y1_lo, y1_hi); ax.grid(True, alpha=0.6)
     l1, lb1 = ax.get_legend_handles_labels(); l2, lb2 = ax_g.get_legend_handles_labels()
     ax.legend(l1 + l2, lb1 + lb2, loc="lower center", ncol=2, frameon=True, framealpha=0.95, columnspacing=0.6, handlelength=1.25)
@@ -977,15 +965,17 @@ def make_fig8(master: dict) -> None:
     ax_g2 = ax.twinx()
     ax_g2.spines["top"].set_visible(False)
     ax_g2.plot(days, g_sy2, color=CRIMSON, lw=1.6, ls="-.", label="SPAR-Sym gate")
-    ax_g2.plot(days, g_sp2, color=TEAL, lw=2.0, ls="--", label="SPAR-Net $g^-$")
+    ax_g2.plot(days, g_sp2, color=TEAL, lw=2.0, ls="--", label="SPARNet $g^-$")
     g2_max = max(float(np.max(g_sp2)), float(np.max(g_sy2)), 0.4)
     ax_g2.set_ylim(-g2_max * 0.55, g2_max * 1.25)
+    ax_g2.set_yticks([0.0, 0.1, 0.2, 0.3, 0.4, 0.5])
     ax_g2.set_ylabel("Gate weight", color=TEAL); ax_g2.tick_params(axis="y", colors=TEAL)
 
     y2_lo = min(float(np.min(sym_c)), float(np.min(csb_c)), -3.0) * 1.98
     y2_hi = max(float(np.max(sym_c)), float(np.max(csb_c)), 1.5) * 1.35
     ax.set_title(f"Selloff ({ep2['event_date']}, $r_{{\\mathrm{{mkt}}}}={ep2['mkt_ret_pct']:+.1f}\\%$)")
     ax.set_xlabel("Days from selloff $t_0$"); ax.set_ylabel("Cum. residual return (%)")
+    ax.set_xticks([-2, 0, 2, 4, 6, 8, 10, 12])
     ax.set_ylim(y2_lo, y2_hi); ax.grid(True, alpha=0.6)
     l1, lb1 = ax.get_legend_handles_labels(); l2, lb2 = ax_g2.get_legend_handles_labels()
     ax.legend(l1 + l2, lb1 + lb2, loc="lower center", ncol=2, frameon=True, framealpha=0.95, columnspacing=0.6, handlelength=1.25)
@@ -1008,7 +998,7 @@ def main() -> None:
     make_fig7(master)
     make_fig8(master)
 
-    print(f"All 8 publication figures rendered successfully into {OUT_DIR}!")
+    print("All 8 real-data figures rendered successfully!")
 
 
 if __name__ == "__main__":
