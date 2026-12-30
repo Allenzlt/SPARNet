@@ -81,6 +81,8 @@ ABLATION_METHODS = [
 PLUGIN_METHODS = [
     "PlugIn_LSTM_Sym",
     "PlugIn_LSTM_SPAR",
+    "PlugIn_TCN_Sym",
+    "PlugIn_TCN_SPAR",
     "PlugIn_GWNet_Sym",
     "PlugIn_GWNet_SPAR",
     "PlugIn_MASTER_Sym",

@@ -7,8 +7,9 @@ Builds strictly causal, point-in-time multi-market datasets for SPARNet:
      mapping each trading day t causally to the latest snapshot <= t (zero look-ahead).
   2. Reads raw daily stock & factor series from data/processed/*.npz, data/ashare_daily, and
      data/sp500_daily (populated via src/00_fetch_ashare.py and src/00b_fetch_sp500.py).
-  3. Computes exact Section V-B Single-Intercept Causal Shrinkage Semi-Beta Orthogonalization (CSBO, Eqs. 16-19):
-       - Trailing L_beta = 120-day window demeaned 4D risk factors F_tilde = [mkt, ind_loo, size, mom]
+  3. Computes Single-Intercept Causal Shrinkage Semi-Beta Orthogonalization (CSBO):
+       - Trailing L_beta = 120-day window demeaned 4D risk factors F_tilde = [mkt, smb, hml, mom]
+         (deliberately excluding leave-one-out industry returns so cross-firm industry spillovers remain on edges)
        - Trace-normalized ridge penalty gamma_tilde = 0.12 * tr(Sigma_F) / 4
        - Joint single-intercept piecewise ridge slopes (alpha, beta^+, beta^-) + symmetric slope beta^sym
        - Stores u_sym (lambda=1), u_ridge_semi (lambda=0), u_asym (default lambda=0.30), u_adapt (Eq. 15 plug-in lambda^*),
