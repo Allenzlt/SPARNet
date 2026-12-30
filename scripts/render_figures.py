@@ -396,10 +396,10 @@ def make_fig4() -> None:
     """
     from matplotlib.patches import Circle, Rectangle
 
-    fig, ax = plt.subplots(figsize=(W_IN, 108.0 / 25.4))
-    fig.subplots_adjust(left=0.006, right=0.994, top=0.988, bottom=0.012)
+    fig, ax = plt.subplots(figsize=(W_IN, 110.0 / 25.4))
+    fig.subplots_adjust(left=0.006, right=0.994, top=0.985, bottom=0.012)
     ax.set_xlim(0.0, 100.0)
-    ax.set_ylim(0.0, 58.0)
+    ax.set_ylim(0.0, 59.6)
     ax.axis("off")
 
     INK = "#111827"
