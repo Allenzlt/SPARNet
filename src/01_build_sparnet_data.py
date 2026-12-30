@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 01_build_sparnet_data.py
-Builds strictly causal, point-in-time multi-market datasets for SPAR-Net (IEEE TKDE):
+Builds strictly causal, point-in-time multi-market datasets for SPARNet:
   1. Fetches official SSE & SZSE historical Rongzi Rongquan (margin short-selling) underlying
      snapshots across every month from 2012-01 to 2025-12 (plus CSRC major regulatory expansion dates),
      mapping each trading day t causally to the latest snapshot <= t (zero look-ahead).

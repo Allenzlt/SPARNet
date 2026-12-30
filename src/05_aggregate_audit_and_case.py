@@ -2,7 +2,7 @@
 """
 05_aggregate_audit_and_case.py
 Master statistical aggregator, significance auditor, channel attribution analyzer, and real
-held-out case-study extractor for SPAR-Net (IEEE TKDE).
+held-out case-study extractor for SPARNet.
 Reads ONLY completed real experiment JSONs under results/ and processed NPZs under data/processed/.
 Outputs: results/sparnet_master_results.json
 """

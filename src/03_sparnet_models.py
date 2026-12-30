@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 03_sparnet_models.py
-Filtration-causal, GPU-accelerated PyTorch implementations for SPAR-Net (IEEE TKDE):
+Filtration-causal, GPU-accelerated PyTorch implementations for SPARNet:
   1. SPARNet:
        - M1: Plug-in temporal reference backbone (TCN default; LSTM, GraphWaveNet, MASTER in plug-in mode)
              with concatenated market-context head [h_{i,t} || c_t] -> y^0_{i,t}, paired with precomputed

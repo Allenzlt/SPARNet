@@ -2,7 +2,7 @@
 """
 04_run_sparnet_suite.py
 Fast, strictly leak-free, double-sided 22-day purged walk-forward benchmark, ablation, plug-in,
-and sensitivity engine for SPAR-Net (IEEE TKDE) on NVIDIA GB10 GPU.
+and sensitivity engine for SPARNet on NVIDIA GB10 GPU.
 """
 from __future__ import annotations
 
