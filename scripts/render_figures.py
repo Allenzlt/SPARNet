@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 render_figures.py
-Generates all 8 IEEE TKDE double-column publication figures (fig1_concept .. fig8_case_study in .pdf, .svg, and 600-DPI .png)
+Generates all 8 double-column publication figures (fig1_concept .. fig8_case_study in .pdf, .svg, and 600-DPI .png)
 directly from verified experimental archives under results/, writing them into figures/.
 """
 from __future__ import annotations
@@ -387,7 +387,7 @@ def make_fig3() -> None:
 
 def make_fig4() -> None:
     """
-    Publication-grade IEEE TKDE / Nature MI vector schematic for SPAR-Net:
+    Publication-grade vector architecture schematic for SPARNet:
     - Pure white canvas, single dark ink (#111827), muted 2-hue + 1-accent palette
     - Strictly orthogonal routing (zero diagonal spaghetti crossings)
     - Solid borders for module containers; dotted arrows exclusively for M4 training supervision
